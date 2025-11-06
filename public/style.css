@@ -1,0 +1,248 @@
+/* ---------- Base & fonts ---------- */
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; padding: 0; }
+body {
+  font-family: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  color: #6b3d49;
+  background: linear-gradient(180deg,#fff6f9,#fff0f4);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* ---------- Background ---------- */
+#bg-gradient {
+  position: fixed; inset: 0; z-index: 0;
+  background-image:
+    linear-gradient(180deg, rgba(255,240,245,0.72), rgba(255,245,250,0.72)),
+    url('assets/flower.png');
+  background-size: cover;
+  background-position: center;
+  filter: saturate(1.03) blur(0.2px);
+}
+
+/* ---------- Top card ---------- */
+.top-card {
+  position: relative; z-index: 5;
+  max-width: 1150px; margin: 28px auto; padding: 22px 28px;
+  display: flex; gap: 18px; align-items: center; justify-content: space-between;
+  background: rgba(255,255,255,0.78);
+  border-radius: 18px;
+  box-shadow: 0 14px 40px rgba(107,61,73,0.06);
+}
+.title-block { text-align: left; }
+#title {
+  font-family: "Great Vibes", cursive;
+  font-size: 3.2rem;
+  margin: 0;
+  color: #8b4f60;
+  text-shadow: 0 10px 30px rgba(255,210,235,0.45);
+  letter-spacing: 0.02em;
+}
+.subtitle { margin-top: 8px; color: #7a4b54; font-weight: 300; }
+.controls { display: flex; gap: 12px; align-items: center; }
+.heart-btn {
+  font-size: 1.9rem; background: linear-gradient(#fff0f4,#ffe6ef);
+  border: 0; padding: 10px 12px; border-radius: 14px; cursor: pointer;
+  box-shadow: 0 6px 18px rgba(255,160,185,0.18);
+}
+.like-count { font-weight: 700; color: #8a3f52; margin-left: 8px; }
+.reveal-btn {
+  background: linear-gradient(90deg,#ffd9e8,#fff1d9);
+  padding: 10px 16px; border-radius: 24px; border: 0; cursor: pointer; font-weight: 700;
+  box-shadow: 0 10px 25px rgba(136,86,103,0.08);
+}
+.mute-btn { background: rgba(255,255,255,0.6); border:0; padding:8px 12px; border-radius:12px; cursor:pointer; }
+
+/* ---------- Main content ---------- */
+.content { max-width: 1150px; margin: 26px auto 80px; padding: 8px 20px; position: relative; z-index: 4; }
+
+/* gallery grid */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 28px;
+  padding: 16px;
+  justify-items: center;
+}
+
+/* polaroid card */
+.photo-card {
+  width: 100%;
+  max-width: 260px;
+  background: #fff;
+  border-radius: 14px;
+  padding: 12px;
+  box-shadow: 0 18px 40px rgba(101,58,69,0.06);
+  transform-origin: center;
+  opacity: 0;
+  transform: translateY(20px) scale(0.96) rotate(var(--tilt, 0deg));
+  transition: transform 620ms cubic-bezier(.2,.9,.2,1), opacity 420ms ease;
+}
+.photo-card.visible {
+  opacity: 1;
+  transform: translateY(0) scale(1) rotate(var(--tilt, 0deg));
+}
+.photo-card img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 10px;
+  display: block;
+}
+.photo-caption { margin-top:12px; font-weight:600; color:#7a4b54; }
+.photo-card:hover {
+  transform: translateY(-8px) scale(1.03) rotate(calc(var(--tilt, 0deg) * 0.25));
+  box-shadow: 0 28px 55px rgba(101,58,69,0.12);
+}
+
+/* ---------- Open Heart ---------- */
+.open-heart-wrap { display:flex; justify-content:center; margin: 28px 0; }
+.open-heart {
+  background: linear-gradient(45deg,#ffc1e3,#ff80b5);
+  color:#fff; border:0; padding:12px 30px; border-radius:40px; font-weight:700;
+  box-shadow: 0 10px 30px rgba(255,140,180,0.18); cursor:pointer;
+  transform: translateY(0);
+  transition: transform .24s ease, box-shadow .24s ease;
+  font-family: "Montserrat", sans-serif;
+}
+.open-heart:hover { transform: translateY(-4px) scale(1.03); box-shadow: 0 18px 40px rgba(255,140,180,0.26); }
+
+/* ---------- Wish section ---------- */
+.wish-section {
+  margin-top: 22px;
+  background: rgba(255,255,255,0.82);
+  padding: 24px;
+  border-radius: 18px;
+  box-shadow: 0 10px 30px rgba(107,61,73,0.05);
+}
+.wish-title {
+  font-family: "Great Vibes", cursive;
+  font-size: 2.1rem;
+  color:#d36a78;
+  margin:8px 0 16px;
+}
+
+/* wish layout: form + right column */
+
+.wish-layout { display:flex; gap:18px; align-items:flex-start; flex-wrap:wrap; justify-content:space-between; }
+/* ---------- Wish Form Inputs & Textarea ---------- */
+.wish-form {
+  flex: 1 1 520px;
+  display: flex;
+  flex-direction: column; /* stacked neatly */
+  gap: 14px;
+}
+
+.wish-form input,
+.wish-form textarea {
+  width: 100%;
+  padding: 14px 18px;
+  border-radius: 14px;
+  border: 1px solid #ffcad4;
+  background: linear-gradient(145deg, #fff0f4, #fff6fb);
+  color: #6b404d;
+  font-size: 1rem;
+  font-family: "Poppins", sans-serif;
+  box-shadow: 0 6px 18px rgba(255,180,200,0.15);
+  transition: all 0.25s ease;
+}
+
+.wish-form input::placeholder,
+.wish-form textarea::placeholder {
+  color: #a87a88;
+  font-style: italic;
+}
+
+.wish-form input:focus,
+.wish-form textarea:focus {
+  outline: none;
+  border-color: #ff8fb3;
+  box-shadow: 0 0 12px rgba(255,143,179,0.4);
+}
+
+.wish-form textarea {
+  resize: vertical;
+  min-height: 100px;
+  font-size: 0.97rem;
+  line-height: 1.4;
+}
+
+/* .wish-form { flex: 1 1 520px; display:flex; gap:12px; flex-wrap:wrap; align-items:center; }
+.wish-form input, .wish-form textarea {
+  width: calc(50% - 12px);
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid #ffd0e0;
+  background:#fffafc;
+  color:#6b404d;
+  font-size: 0.95rem;
+}
+.wish-form textarea { width:100%; resize:vertical; min-height:86px; }
+.wish-form input:focus, .wish-form textarea:focus { outline:none; border-color:#ff9fb7; box-shadow:0 0 6px rgba(255,159,183,0.5); } */
+
+/* right column */
+.open-heart-column { width: 220px; display:flex; flex-direction:column; gap:12px; align-items:center; justify-content:flex-start; }
+.open-heart-hint { font-size:0.9rem; color:#7a4b54; text-align:center; }
+
+/* send button */
+.send-btn {
+  background: linear-gradient(90deg,#ffb6c1,#ff9fb7);
+  color: #fff; border: 0; padding: 10px 18px; border-radius: 12px; cursor:pointer; font-weight:700;
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.send-btn:hover { transform: scale(1.03); box-shadow: 0 6px 18px rgba(255,140,180,0.3); }
+.send-btn {
+  padding: 12px 24px;
+  border-radius: 18px;
+}
+
+
+/* wish wall */
+.wish-wall { margin-top:16px; display:flex; flex-direction:column; gap:12px; align-items:center; }
+.wish {
+  width: 92%; max-width: 760px;
+  background: linear-gradient(180deg,#fffafc,#fff6fb);
+  padding: 12px 16px; border-radius:12px; box-shadow: 0 8px 20px rgba(0,0,0,0.06);
+  display: flex; flex-wrap: wrap; gap: 6px; align-items: baseline;
+}
+.wish-name { font-weight: 700; color: #8b4f60; margin-right: 8px; font-size: 1rem; }
+.wish-message { font-weight: 400; color: #6b404d; font-size: 0.95rem; line-height: 1.4; word-break: break-word; }
+
+/* ---------- Hidden letter modal ---------- */
+.hidden-letter { position:fixed; inset:0; display:flex; align-items:center; justify-content:center; background: rgba(255,255,255,0.88); z-index:12; opacity:0; pointer-events:none; transition:opacity .28s ease; }
+.hidden-letter.show { opacity:1; pointer-events:all; }
+.letter-content { max-width:520px; background:#fffafc; padding:26px; border-radius:16px; box-shadow: 0 20px 60px rgba(0,0,0,0.12); text-align:center; }
+.letter-content h2 { color:#ff69b4; margin-bottom:12px; }
+
+/* ---------- Butterflies, petals & hearts ---------- */
+.butterfly {
+  position: fixed; z-index: 20; pointer-events: none; font-size: 22px; will-change: transform, opacity;
+  filter: drop-shadow(0 8px 12px rgba(200,120,150,0.06));
+}
+.petal, .floating-heart {
+  position: fixed; z-index: 10; pointer-events: none; font-size: 18px;
+}
+.big-heart {
+  position: fixed; z-index: 30; pointer-events:none; font-size: 34px; animation: riseUp 2.2s ease forwards;
+}
+@keyframes riseUp {
+  0% { transform: translateY(0) scale(1); opacity:1; }
+  100% { transform: translateY(-120vh) scale(0.5); opacity:0; }
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 840px) {
+  #title { font-size: 2.6rem; }
+  .photo-card img { height: 180px; }
+  .open-heart-column { width: 100%; justify-content:center; order: 3; }
+  .wish-form input { width: calc(50% - 12px); }
+}
+@media (max-width: 520px) {
+  #title { font-size: 2.1rem; text-align:center; }
+  .top-card { flex-direction: column; align-items:flex-start; gap:10px; padding:16px; }
+  .gallery { gap: 18px; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); }
+  .wish-layout { flex-direction: column; }
+  .wish-form input { width: 100%; }
+  .open-heart-column { width: 100%; order: 2; }
+}

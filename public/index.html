@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>🌸 Wishes for You 🌸</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@300;600&family=Poppins:wght@300;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css" />
+<link rel="icon" href="assets/favicon.ico" type="image/x-icon">
+<style>
+  body {
+    margin: 0;
+    overflow-x: hidden;
+    height: 100vh;
+    background: linear-gradient(120deg, #fbd6f4, #fde2c9, #e3d5ff, #f8d7da);
+    background-size: 400% 400%;
+    animation: gradientFlow 25s ease infinite;
+    font-family: 'Poppins', sans-serif;
+    position: relative;
+  }
+  @keyframes gradientFlow {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+  
+  #bg-gradient { position: fixed; top: 0; left:0; width:100%; height:100%; z-index:0; overflow:hidden; }
+  header, main, footer, .top-card, .content { position: relative; z-index: 2; }
+  .cute { position: absolute; animation: floatUp linear infinite; user-select:none; pointer-events:none; z-index:0; filter: drop-shadow(0 0 6px rgba(255,182,193,0.7)); }
+  @keyframes floatUp { 0%{transform:translateY(110vh) scale(0.8) rotate(0deg);opacity:0;} 10%{opacity:1;} 100%{transform:translateY(-130vh) scale(1.2) rotate(360deg);opacity:0;} }
+</style>
+</head>
+<body>
+<div id="bg-gradient" aria-hidden="true"></div>
+
+<header class="top-card">
+  <div class="title-block">
+    <h1 id="title"></h1>
+    <p class="subtitle">you are loved more than words can say 💖</p>
+  </div>
+  <div class="controls">
+    <div class="like-wrap">
+      <button id="likeBtn" class="heart-btn" aria-label="Like">💗</button>
+      <div id="likeCount" class="like-count">0 Likes</div>
+    </div>
+    <button id="revealBtn" class="reveal-btn">💌 Open Your Surprise</button>
+    <button id="muteBtn" class="mute-btn" title="Mute / Unmute">🔊</button>
+  </div>
+</header>
+
+<main class="content">
+  <section id="gallery" class="gallery"></section>
+  <div id="openHeartWrap" class="open-heart-wrap hidden">
+    <button id="openHeart" class="open-heart">💕 Open My Heart 💕</button>
+  </div>
+  <section id="wishSection" class="wish-section hidden">
+    <h2 class="wish-title">Leave Your Wishes 🌼</h2>
+    <div class="wish-layout">
+      <form id="wishForm" class="wish-form"  onsubmit="return false;">
+        <input id="visitorName" placeholder="Your name (or nickname)" />
+        <textarea id="visitorWish" placeholder="Write your wish..." rows="3"></textarea>
+        <div class="form-row"><button id="submitWish" class="send-btn">💌 Send Wish</button></div>
+      </form>
+      <div class="open-heart-column">
+        <div class="open-heart-hint">When you're ready — open the heart ❤️</div>
+        <button id="openHeartInline" class="open-heart inline hidden">💕 Open My Heart 💕</button>
+      </div>
+    </div>
+    <div id="wishWall" class="wish-wall"></div>
+  </section>
+</main>
+
+<div id="hiddenLetter" class="hidden-letter" role="dialog" aria-hidden="true">
+  <div class="letter-content">
+    <h2>💖 A Little Surprise 💖</h2>
+    <p id="letterText">
+      Sometimes words fall short — but I hope this makes you feel how loved you are.
+      <br><br>With all my heart, <strong>— Yours Always 💌</strong>
+    </p>
+    <button id="closeLetter">Close 💕</button>
+  </div>
+</div>
+
+<audio id="bgMusic" loop preload="auto"><source src="assets/bg-music.mp3" type="audio/mpeg"></audio>
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
